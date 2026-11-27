@@ -213,10 +213,15 @@ build_ubuntu()
        message "=========================================="
        message "          Start building Ubuntu22.04"
        message "=========================================="
-       cd ubuntu
-       sudo ./build.sh -b ido-evb6208 -s jammy -f desktop -ro
-       ln -rsf "$PWD/build/ubuntu-22.04-preinstalled-desktop-arm64-ido-evb6208.img" "$IMAGE_DIR/rootfs.ext4"
-       cd -
+       if [ -e ubuntu/build/ubuntu-22.04-preinstalled-desktop-arm64-ido-evb6208.img ]; then
+	       ln -rsf "$PWD/ubuntu/build/ubuntu-22.04-preinstalled-desktop-arm64-ido-evb6208.img" "$IMAGE_DIR/rootfs.ext4"
+       else
+		cd ubuntu
+		sudo ./build.sh -b ido-evb6208 -s jammy -f desktop -ro
+		ln -rsf "$PWD/build/ubuntu-22.04-preinstalled-desktop-arm64-ido-evb6208.img" "$IMAGE_DIR/rootfs.ext4"
+		cd -
+       fi
+
        finish_build build_ubuntu $@
 }
 
